@@ -64,21 +64,40 @@ $columns = array(
 		return get_user_name($d);
 	}),
     array( 'db' => 'association_id', 'dt' => 3, 'formatter' => function( $d, $row ) {
-			return get_association_name($d);
+			if (!appointment_is_imported($row))
+				return get_association_name($d);
+			global $glb_appointment_sync_status;
+			$state = $row['hidden'] ? 'Hidden' : ($glb_appointment_sync_status[(int)$row['sync_status']] ?? '');
+			return '<span class="badge bg-secondary">' . appointment_html($row['source']) . '</span> ' . $state;
 		}),
-    array( 'db' => 'headline', 'dt' => 4),
-    array( 'db' => 'link', 'dt' => 5, 'formatter' => function( $d, $row ) {
-		return '<a href="' . $d . ' " target="_blank">' . substr($d, 0, 20) . '</a>';
+    array( 'db' => 'headline', 'dt' => 4, 'formatter' => function( $d, $row ) {
+		return appointment_html($d);
 	}),
-    array( 'db' => 'place', 'dt' => 6),
+    array( 'db' => 'link', 'dt' => 5, 'formatter' => function( $d, $row ) {
+		$link = appointment_link($d);
+		$text = appointment_html(mb_substr((string)$d, 0, 20));
+		return $link != '' ? '<a href="' . appointment_html($link) . '" target="_blank">' . $text . '</a>' : $text;
+	}),
+    array( 'db' => 'place', 'dt' => 6, 'formatter' => function( $d, $row ) {
+		return appointment_html($d);
+	}),
     array( 'db' => 'id', 'dt' => 7 , 'formatter' => function( $d, $row ) {
+		// The next import would overwrite or restore an imported appointment.
+		if (appointment_is_imported($row))
+		{
+			$hide = $row['hidden'] ? 0 : 1;
+			return '<button type="button" class="btn btn-sm btn-outline-dark hide_appointment" data-id="' . (int)$d . '" data-hidden="' . $hide . '">' . ($hide ? 'Hide' : 'Show') . '</button>';
+		}
 		$buttons = '<div style="display:flex">';
 		$buttons .= '<img class="table_button edit_appointment"  src="img/edit.png  " data-id="' . $d . '" title="Termin bearbeiten">';
-		$buttons .= '<img class="table_button delete_appointment"  src="img/trash.png" data-bs-toggle="modal" data-bs-target="#deleteAppointmentModal"  data-id="' . $d . '"  data-name="' . $row[4] . '" title="Termin löschen">';
+		$buttons .= '<img class="table_button delete_appointment"  src="img/trash.png" data-bs-toggle="modal" data-bs-target="#deleteAppointmentModal"  data-id="' . $d . '"  data-name="' . appointment_html($row['headline']) . '" title="Termin löschen">';
 		$buttons .= '</div>';
 		return $buttons;
 	} ),
-	 array( 'db' => 'id', 'dt' => 8)
+	 array( 'db' => 'id', 'dt' => 8),
+	 array( 'db' => 'source', 'dt' => 9),
+	 array( 'db' => 'sync_status', 'dt' => 10),
+	 array( 'db' => 'hidden', 'dt' => 11)
 );
  
 // SQL server connection information

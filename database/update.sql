@@ -38,4 +38,11 @@ CREATE TABLE association_admin
 ALTER TABLE appointment ADD COLUMN association_id int NULL AFTER author_id;
 ALTER TABLE appointment ADD CONSTRAINT `fk_appointment_association` FOREIGN KEY (association_id) REFERENCES association (id) ON DELETE SET NULL;
 
-
+-- Import of events from jigsawevent
+ALTER TABLE appointment
+  ADD COLUMN source varchar(20) NOT NULL DEFAULT 'manual',
+  ADD COLUMN external_id int NULL,
+  ADD COLUMN sync_status tinyint NOT NULL DEFAULT 1, -- 1 active, 2 cancelled, 3 withdrawn
+  ADD COLUMN hidden tinyint(1) NOT NULL DEFAULT 0,
+  ADD COLUMN synced_at DATETIME NULL,
+  ADD UNIQUE KEY uq_appointment_source (source, external_id);

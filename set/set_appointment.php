@@ -114,6 +114,12 @@ switch ($action)
 				echo json_encode($retdata);
 				return;
 			}
+			if (appointment_is_imported($existing))
+			{
+				$retdata['error'] = 'Imported appointments cannot be edited!';
+				echo json_encode($retdata);
+				return;
+			}
 			update_appointment($appointment);
 		}
 		else
@@ -136,7 +142,30 @@ switch ($action)
 			echo json_encode($retdata);
 			return;
 		}
+		if (appointment_is_imported($existing))
+		{
+			$retdata['error'] = 'Imported appointments cannot be deleted, only hidden!';
+			echo json_encode($retdata);
+			return;
+		}
 		delete_appointment($deleteid);
+        break;
+    case 'Hide':
+		$id = (int)filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
+		$existing = $id > 0 ? get_appointment($id) : array();
+		if (!$existing || !user_can_manage_appointment_association($existing['association_id']))
+		{
+			$retdata['error'] = 'No rights!';
+			echo json_encode($retdata);
+			return;
+		}
+		if (!appointment_is_imported($existing))
+		{
+			$retdata['error'] = 'Only imported appointments can be hidden!';
+			echo json_encode($retdata);
+			return;
+		}
+		set_appointment_hidden($id, filter_input(INPUT_POST, "hidden") === '1');
         break;
 	default:
         $retdata['error'] = 'Unknown action: ' . $action;

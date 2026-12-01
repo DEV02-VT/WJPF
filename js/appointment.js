@@ -121,6 +121,30 @@ $(document).ready(function() {
 			load_appointment(id); 
 	});
 
+	$(document).on("click", ".hide_appointment", function() {
+		var data = {
+			id : $(this).attr("data-id"),
+			hidden : $(this).attr("data-hidden"),
+			Action : "Hide"
+		};
+		$('#page_message').html('');
+		$.ajax({
+			type: 'POST',
+			url: "set/set_appointment.php",
+			data: data,
+			dataType: 'json',
+			success : function( obj ) {
+				if (obj['error'] !== '')
+					$('#page_message').html('<div class="alert alert-danger">' + obj['error'] + '</div>');
+				else
+					appointment_table.ajax.reload( null, false);
+			},
+			error : function() {
+				$('#page_message').html('<div class="alert alert-danger">Error while saving the appointment</div>');
+			}
+		});
+	});
+
 	function load_appointment(id)
 	{	 
         var data = {

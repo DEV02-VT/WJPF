@@ -34,7 +34,8 @@ $(document).ready(function() {
 		meetingIcon.classList.add("marker_meeting");
 		meetingIcon.innerHTML += '<img class="marker_img" src="img/marker-red.png" title="' + appointment_coordinates[i].name + '">';
 		meetingIcon.addEventListener('click', () => {
-			window.open(appointment_coordinates[i].url,'_blank');
+			if (appointment_coordinates[i].url !== '')
+				window.open(appointment_coordinates[i].url,'_blank');
 		});
 
 		const marker = new maplibregl.Marker({element:meetingIcon})
