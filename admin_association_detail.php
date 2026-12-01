@@ -74,7 +74,7 @@ $links = get_association_links($id);
                     <div class="mt-3">
                         <button type="button" class="btn btn-dark edit_association" data-id="<?php echo $association['id']; ?>">Edit association</button>
                         <?php if (user_is_admin()): ?>
-                        <button type="button" class="btn btn-danger ms-2" data-bs-toggle="modal" data-bs-target="#deleteAssociationModal" data-id="<?php echo $association['id']; ?>" data-name="<?php echo htmlspecialchars($association['name']); ?>">Delete association</button>
+                        <button type="button" class="btn btn-danger ms-2" data-bs-toggle="modal" data-bs-target="#deleteAssociationModal" data-id="<?php echo $association['id']; ?>" data-name="<?php echo htmlspecialchars($association['name'], ENT_QUOTES, 'UTF-8', false); ?>">Delete association</button>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -278,7 +278,7 @@ $links = get_association_links($id);
                             <img class="table_button delete_admin" src="img/trash.png"
                                  data-bs-toggle="modal" data-bs-target="#deleteAssociationAdminModal"
                                  data-id="<?php echo $admin['id']; ?>"
-                                 data-name="<?php echo htmlspecialchars($admin['first_name'] . ' ' . $admin['last_name']); ?>"
+                                 data-name="<?php echo htmlspecialchars($admin['first_name'] . ' ' . $admin['last_name'], ENT_QUOTES, 'UTF-8', false); ?>"
                                  title="Remove from association">
                         </div>
                     </td>

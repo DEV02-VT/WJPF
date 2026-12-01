@@ -64,7 +64,8 @@ $(document).ready(function () {
         var button = $(e.relatedTarget);
         var id = button.data('id');
         var title = button.data('title');
-        $('#deleteMsg').html('Do you really want to delete the news: <b>' + title + '</b>?');
+        $('#deleteMsg').html('Do you really want to delete the news: <b></b>?');
+        $('#deleteMsg b').text(title);
         $('#deleteid').val(id);
         $('#deleteNewsMsg').html('');
     });
