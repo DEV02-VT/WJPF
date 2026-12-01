@@ -56,6 +56,39 @@ function appointment_link($link): string
     return preg_match('~^https?://~i', $link) ? $link : '';
 }
 
+// Tolerates a missing column, so that the calendar works before the migration.
+function appointment_is_save_the_date(array $appointment): bool
+{
+    return (int)($appointment['save_the_date'] ?? 0) === 1;
+}
+
+// Texts are stored escaped, the dialog inserts them as plain text.
+function render_save_the_date_data(): string
+{
+    $data = array();
+    foreach (get_appointments() as $appointment)
+    {
+        if (!appointment_is_save_the_date($appointment))
+            continue;
+        $date = date('d.m.Y', strtotime($appointment['begin']));
+        if ($appointment['end'] && $appointment['end'] > $appointment['begin'])
+            $date .= ' - ' . date('d.m.Y', strtotime($appointment['end']));
+        $country = $appointment['country_code'] != '' ? get_country_name($appointment['country_code'], 'en') : '';
+        $location = implode(', ', array_filter([$appointment['town'], $country]));
+        $data[(int)$appointment['id']] = array_map(
+            fn($text) => html_entity_decode((string)$text, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            [
+                'title' => $appointment['headline'],
+                'date' => $date,
+                'location' => $location != '' ? $location : $appointment['place'],
+                'organizer' => $appointment['organizer'] ?? '',
+            ]);
+    }
+    return '<script type="application/json" id="save_the_date_data">'
+        . json_encode((object)$data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE)
+        . '</script>';
+}
+
 function update_appointment(array $appointment): void
 {
     $id = escape($appointment['id']);
@@ -179,7 +212,17 @@ function display_future_appointments()
         {
             $ret .=	'<div class="appointment">';
             $link = appointment_link($appointment['link']);
-            $ret .= ($link != '' ? '<a href="' . appointment_html($link) . '" target="_blank">' : '') . '<div class="appointment-inner trophy"><img src="img/trophy.png">';
+            $tag = 'a';
+            if (appointment_is_save_the_date($appointment))
+                $ret .= '<a href="#" role="button" class="show_save_the_date" data-id="' . (int)$appointment['id'] . '">';
+            else if ($link != '')
+                $ret .= '<a href="' . appointment_html($link) . '" target="_blank">';
+            else
+            {
+                $tag = 'div';
+                $ret .= '<div class="no-link">';
+            }
+            $ret .= '<div class="appointment-inner trophy"><img src="img/trophy.png">';
             $ret .= '<div class="date">' . date('d.m.Y', $begin);
             if ($appointment['end'] && $appointment['end'] > $appointment['begin'])
             {
@@ -190,7 +233,7 @@ function display_future_appointments()
                 $ret .=	show_country_icon($appointment['country_code'], 'en', $class = '', $style = '');
             $ret .= '<span class= "headline secondary">' . appointment_html($appointment['headline']) . '</span>';
             $ret .= '<br>' . appointment_html($appointment['place']);
-            $ret .= '</div>' . ($link != '' ? '</a>' : '');
+            $ret .= '</div></' . $tag . '>';
             $ret .=	'</div>';
         }
         else
@@ -250,6 +293,7 @@ function get_appointment_coordinates()
                 'lat' => $appointment['latitude'],
                 'name' => appointment_html($appointment['headline']),
                 'url' => appointment_link($appointment['link']),
+                'save_the_date' => appointment_is_save_the_date($appointment) ? (int)$appointment['id'] : 0,
             ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
             $first = false;
         }

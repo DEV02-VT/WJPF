@@ -58,9 +58,12 @@ include_once("includes/functions_appointment.php");
 
 <?php
 include_once("includes/footer.php");
-echo get_appointment_coordinates(); ?>
+echo get_appointment_coordinates();
+echo render_save_the_date_data();
+include_once("includes/dialog_save_the_date.php"); ?>
 
 <script src='js/maplibre/maplibre-gl.js'></script>
+<script src="js/save_the_date.js"></script>
 <script src="js/event_map.js"></script>
 
 
