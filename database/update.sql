@@ -46,3 +46,8 @@ ALTER TABLE appointment
   ADD COLUMN hidden tinyint(1) NOT NULL DEFAULT 0,
   ADD COLUMN synced_at DATETIME NULL,
   ADD UNIQUE KEY uq_appointment_source (source, external_id);
+
+-- Save the date popup
+ALTER TABLE appointment
+  ADD COLUMN save_the_date tinyint(1) NOT NULL DEFAULT 0,
+  ADD COLUMN organizer varchar(255) NOT NULL DEFAULT '';

@@ -120,6 +120,8 @@ CREATE TABLE appointment
     sync_status tinyint NOT NULL DEFAULT 1, -- 1 active, 2 cancelled, 3 withdrawn
     hidden      tinyint(1) NOT NULL DEFAULT 0,
     synced_at   DATETIME NULL,
+    save_the_date tinyint(1) NOT NULL DEFAULT 0,
+    organizer   varchar(255) NOT NULL DEFAULT '',
 
     PRIMARY KEY (id),
     UNIQUE KEY uq_appointment_source (source, external_id),
