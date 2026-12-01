@@ -70,10 +70,10 @@ if ($logo_competition_today >= '2026-08-01' && $logo_competition_today <= '2026-
 
 
    <div class="text-block">
-     <h3 style="text-align:center;">What is IJPA</h3>
-     <p>The International Jigsaw Puzzle Association was founded in 2026 by puzzle enthusiasts from all over the world. A Association to coordinate competitive puzzling and to connect, represent, and unite all the different associations. It is the Association of national Jigsaw Puzzle Associations (JPA) and recognizes maximum one not-for-profit JPA per country. Member JPAs share and follow the objectives that are laid out by the IJPA. Members can use the network of the IJPA for best practices and to learn from other associations.</p><p>
+     <h3 style="text-align:center;">What is IJPA?</h3>
+     <p>The International Jigsaw Puzzle Association was founded in 2026 by puzzle enthusiasts from all over the world. An Association to coordinate competitive puzzling and to connect, represent, and unite all the different associations. It is the Association of national Jigsaw Puzzle Associations (JPA) and recognizes maximum one not-for-profit JPA per country. Member JPAs share and follow the objectives that are laid out by the IJPA. Members can use the network of the IJPA for best practices and to learn from other associations.</p><p>
 
-           The Federation's main objectives will be:<br>
+           The Association's main objectives will be:<br>
            <div class="row justify-content-center">
                <div class="col-12 col-md-8 col-lg-6 text-start">
                    <ul>
