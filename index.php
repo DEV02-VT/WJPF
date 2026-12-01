@@ -71,22 +71,23 @@ if ($logo_competition_today >= '2026-08-01' && $logo_competition_today <= '2026-
 
    <div class="text-block">
      <h3 style="text-align:center;">What is IJPA</h3>
-     <p>The International Jigsaw Puzzle Association was founded in 2026 from puzzle enthusiasts from all over the world. A Association to coordinate competitive puzzling and to connect, represent, and unite all the different associations.
-   The committee recognizes maximum 1 not-for-profit Jigsaw Puzzle Association (JPA) per country. Member JPAs share and follow the objectives that are laid out by the IJPA. Members can use the network of the IJPA for best practices and to learn from other associations.</p><p>
+     <p>The International Jigsaw Puzzle Association was founded in 2026 by puzzle enthusiasts from all over the world. A Association to coordinate competitive puzzling and to connect, represent, and unite all the different associations. It is the Association of national Jigsaw Puzzle Associations (JPA) and recognizes maximum one not-for-profit JPA per country. Member JPAs share and follow the objectives that are laid out by the IJPA. Members can use the network of the IJPA for best practices and to learn from other associations.</p><p>
 
            The Federation's main objectives will be:<br>
            <div class="row justify-content-center">
                <div class="col-12 col-md-8 col-lg-6 text-start">
-                   a) Sharing knowledge and best practice about speedpuzzling<br>
-                   b) Developing, maintaining, and updating rules and standards for
-                   international speed puzzling competitions.<br>
-                   c) Supporting and overseeing the flagship World Jigsaw Puzzle Competition
-                   and ensuring it meets standards of fairness, accessibility, and quality<br>
-                   d) Encouraging collaboration and exchange among member associations.<br>
-                   e) Coordinating and endorsing the International Competition Calendar.<br>
-                   f) Guaranteeing common standards of ethics, inclusion, accessibility, and
-                   diversity.<br>
-                   g) Promoting training programs for judges, organizers, and competitors.
+                   <ul>
+                       <li>Sharing knowledge and best practice about speedpuzzling</li>
+                       <li>Developing, maintaining, and updating rules and standards for
+                           international speed puzzling competitions.</li>
+                       <li>Supporting and overseeing the flagship World Jigsaw Puzzle Competition
+                           and ensuring it meets standards of fairness, accessibility, and quality</li>
+                       <li>Encouraging collaboration and exchange among member associations.</li>
+                       <li>Coordinating and endorsing the International Competition Calendar.</li>
+                       <li>Guaranteeing common standards of ethics, inclusion, accessibility, and
+                           diversity.</li>
+                       <li>Promoting training programs for judges, organizers, and competitors.</li>
+                   </ul>
                </div>
            </div>
        </p>

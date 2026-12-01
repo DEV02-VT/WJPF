@@ -64,6 +64,19 @@ const GLB_APPOINTMENT_TYPE_COMPETITION	 			= 1;
 
 $glb_appointment_types[GLB_APPOINTMENT_TYPE_COMPETITION] = 'Competition';
 
+/*** APPOINTMENT SOURCE (manual or imported, see functions_jigsawevent.php) ***/
+const GLB_APPOINTMENT_SOURCE_MANUAL      = 'manual';
+const GLB_APPOINTMENT_SOURCE_JIGSAWEVENT = 'jigsawevent';
+
+/*** APPOINTMENT SYNC STATUS ***/
+const GLB_APPOINTMENT_SYNC_ACTIVE    = 1;
+const GLB_APPOINTMENT_SYNC_CANCELLED = 2;
+const GLB_APPOINTMENT_SYNC_WITHDRAWN = 3;
+
+$glb_appointment_sync_status[GLB_APPOINTMENT_SYNC_ACTIVE]    = 'Active';
+$glb_appointment_sync_status[GLB_APPOINTMENT_SYNC_CANCELLED] = 'Cancelled';
+$glb_appointment_sync_status[GLB_APPOINTMENT_SYNC_WITHDRAWN] = 'Withdrawn';
+
 
 /*** ASSOCIATION LINK TYPE ***/
 const GLB_ASSOCIATION_LINK_TYPE_WEB       = 1;

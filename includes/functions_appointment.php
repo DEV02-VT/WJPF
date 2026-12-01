@@ -5,7 +5,7 @@ function get_appointment($id): bool|array|null
     if ($id == NULL) {
         return array();
     }
-    $id = escape($id);
+    $id = (int)$id;
     $sql = "SELECT appointment.*, first_name, last_name from appointment left join user m on m.id = appointment.author_id WHERE appointment.id = $id";
 
     return query_row($sql);
@@ -27,10 +27,33 @@ function get_appointment_headline($id): string
 function get_appointments(): array
 {
 	$today = date('Y-m-d');
-    $sql = 'SELECT * from appointment where begin >= "' . $today . '" ORDER BY begin ASC';
+    $sql = 'SELECT * from appointment where (begin >= "' . $today . '" OR end >= "' . $today . '")
+        AND sync_status = ' . GLB_APPOINTMENT_SYNC_ACTIVE . ' AND hidden = 0 ORDER BY begin ASC';
     $apps = query_array($sql);
 	usort($apps, "begin_cmp");
 	return $apps;
+}
+
+function appointment_is_imported(array $appointment): bool
+{
+    return $appointment['source'] !== GLB_APPOINTMENT_SOURCE_MANUAL;
+}
+
+function set_appointment_hidden(int $id, bool $hidden): void
+{
+    query('UPDATE appointment SET hidden = ' . ($hidden ? 1 : 0) . ' WHERE id = ' . $id);
+}
+
+// Escapes for HTML without escaping texts a second time that were stored escaped.
+function appointment_html($text): string
+{
+    return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8', false);
+}
+
+function appointment_link($link): string
+{
+    $link = trim((string)$link);
+    return preg_match('~^https?://~i', $link) ? $link : '';
 }
 
 function update_appointment(array $appointment): void
@@ -155,7 +178,8 @@ function display_future_appointments()
         if (isset($appointment['headline']))
         {
             $ret .=	'<div class="appointment">';
-            $ret .= '<a href="' . $appointment['link'] . '" target="_blank"><div class="appointment-inner trophy"><img src="img/trophy.png">';
+            $link = appointment_link($appointment['link']);
+            $ret .= ($link != '' ? '<a href="' . appointment_html($link) . '" target="_blank">' : '') . '<div class="appointment-inner trophy"><img src="img/trophy.png">';
             $ret .= '<div class="date">' . date('d.m.Y', $begin);
             if ($appointment['end'] && $appointment['end'] > $appointment['begin'])
             {
@@ -164,9 +188,9 @@ function display_future_appointments()
             $ret .=	'</div>';
             if (isset($appointment['country_code']) && $appointment['country_code'] != '')
                 $ret .=	show_country_icon($appointment['country_code'], 'en', $class = '', $style = '');
-            $ret .= '<span class= "headline secondary">' . $appointment['headline'] . '</span>';
-            $ret .= '<br>' . $appointment['place'];
-            $ret .= '</div></a>';
+            $ret .= '<span class= "headline secondary">' . appointment_html($appointment['headline']) . '</span>';
+            $ret .= '<br>' . appointment_html($appointment['place']);
+            $ret .= '</div>' . ($link != '' ? '</a>' : '');
             $ret .=	'</div>';
         }
         else
@@ -220,7 +244,13 @@ function get_appointment_coordinates()
             {
                 $szRet .= ',';
             }
-            $szRet .= '{lon: "' . $appointment['longitude'] . '", lat: "' . $appointment['latitude'] . '", name: "' . $appointment['headline'] . '", url: "' . $appointment['link'] . '"}';
+            // The name stays HTML-escaped: event_map.js puts it into an attribute.
+            $szRet .= json_encode([
+                'lon' => $appointment['longitude'],
+                'lat' => $appointment['latitude'],
+                'name' => appointment_html($appointment['headline']),
+                'url' => appointment_link($appointment['link']),
+            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
             $first = false;
         }
 

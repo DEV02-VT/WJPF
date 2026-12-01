@@ -115,8 +115,14 @@ CREATE TABLE appointment
     country_code    varchar(2)  NOT NULL,
     latitude 	varchar(30),
     longitude 	varchar(30),
+    source      varchar(20) NOT NULL DEFAULT 'manual',
+    external_id int NULL,
+    sync_status tinyint NOT NULL DEFAULT 1, -- 1 active, 2 cancelled, 3 withdrawn
+    hidden      tinyint(1) NOT NULL DEFAULT 0,
+    synced_at   DATETIME NULL,
 
     PRIMARY KEY (id),
+    UNIQUE KEY uq_appointment_source (source, external_id),
     constraint `fk_appointment_association` foreign key (association_id) references association (id) on delete set null
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
