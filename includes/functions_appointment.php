@@ -5,7 +5,7 @@ function get_appointment($id): bool|array|null
     if ($id == NULL) {
         return array();
     }
-    $id = escape($id);
+    $id = (int)$id;
     $sql = "SELECT appointment.*, first_name, last_name from appointment left join user m on m.id = appointment.author_id WHERE appointment.id = $id";
 
     return query_row($sql);

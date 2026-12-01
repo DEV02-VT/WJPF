@@ -116,7 +116,7 @@ if (!user_is_admin() && !user_is_board_user())
     $ids = get_association_ids_for_user(get_login_user_id());
     if (count($ids) == 0)
     {
-        $where = '0';
+        $where = '1=0'; // not '0': SSP drops falsy conditions
     }
     else
     {
