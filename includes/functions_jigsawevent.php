@@ -117,6 +117,8 @@ function map_jigsawevent_event(array $event): ?array
         'country_code' => preg_match('/^[A-Z]{2}$/D', $country) ? $country : '',
         'latitude' => $latitude,
         'longitude' => $longitude,
+        'organizer' => jigsawevent_text($event['organizer'] ?? '', 255),
+        'save_the_date' => ($event['save_the_date'] ?? false) === true ? 1 : 0,
         'sync_status' => $status === JIGSAWEVENT_STATUS_CANCELLED
             ? GLB_APPOINTMENT_SYNC_CANCELLED : GLB_APPOINTMENT_SYNC_ACTIVE,
     ];

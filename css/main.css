@@ -816,12 +816,51 @@ opacity: 0.36;
     transform: translateY(-5px);
     box-shadow: 0 1rem 2.5rem rgba(1, 47, 107, .2);
 }
-.appointment a{
+.appointment a,
+.appointment .no-link{
     font-size: 12px;
     line-height: 14px;
     cursor: pointer;
     color: var(--text-color);
     text-decoration-line: none;
+}
+/* Appointments without a link */
+.appointment:has(.no-link),
+.appointment .no-link{
+    cursor: default;
+}
+.appointment .no-link .appointment-inner:hover{
+    border-color: var(--grundfarbe-tuerkis);
+    transform: none;
+    box-shadow: none;
+}
+#saveTheDateModal .modal-dialog{
+    max-width: 500px;
+}
+.save-the-date-head{
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+.save-the-date-logo{
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+.save-the-date-name{
+    margin: 0;
+    font-weight: 600;
+}
+.save-the-date-table{
+    width: 100%;
+}
+.save-the-date-table td{
+    padding: .4rem 0;
+    vertical-align: top;
+}
+.save-the-date-table td:last-child{
+    text-align: right;
+    font-weight: 600;
 }
 .appointment img{
     display: inline-block;

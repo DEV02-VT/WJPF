@@ -34,7 +34,9 @@ $(document).ready(function() {
 		meetingIcon.classList.add("marker_meeting");
 		meetingIcon.innerHTML += '<img class="marker_img" src="img/marker-red.png" title="' + appointment_coordinates[i].name + '">';
 		meetingIcon.addEventListener('click', () => {
-			if (appointment_coordinates[i].url !== '')
+			if (appointment_coordinates[i].save_the_date)
+				show_save_the_date(appointment_coordinates[i].save_the_date);
+			else if (appointment_coordinates[i].url !== '')
 				window.open(appointment_coordinates[i].url,'_blank');
 		});
 
