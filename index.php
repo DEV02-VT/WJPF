@@ -80,7 +80,7 @@ if ($logo_competition_today >= '2026-08-01' && $logo_competition_today <= '2026-
                        <li>Sharing knowledge and best practice about speedpuzzling</li>
                        <li>Developing, maintaining, and updating rules and standards for
                            international speed puzzling competitions.</li>
-                       <li>Supporting and overseeing the flagship World Jigsaw Puzzle Competition
+                       <li>Supporting and overseeing an annual Flagship International Competition
                            and ensuring it meets standards of fairness, accessibility, and quality</li>
                        <li>Encouraging collaboration and exchange among member associations.</li>
                        <li>Coordinating and endorsing the International Competition Calendar.</li>
