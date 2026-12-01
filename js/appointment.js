@@ -37,7 +37,8 @@ $(document).ready(function() {
         // If necessary, you could initiate an AJAX request here (and then do the updating in a callback).
         // Update the modal's content. We'll use jQuery here, but you could use a data binding library or other methods instead.
         var modal = $(this);
-        $('#deleteMsg').html('Do you want to delete the appointment: <br><br><b>' + name + '</b>?');
+        $('#deleteMsg').html('Do you want to delete the appointment: <br><br><b></b>?');
+        $('#deleteMsg b').text(name);
         modal.find('#deleteid').val(id);
 		$('#deleteAppointmentMsg').html('');		
     });

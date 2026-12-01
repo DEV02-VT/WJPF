@@ -5,7 +5,8 @@ $(document).ready(function() {
 		var id = button.data('id');
 		var name = button.data('name');
 		var modal = $(this);
-		$('#deleteMsg').html('Do you really want to delete  the association: <b>' + name + '</b>?');
+		$('#deleteMsg').html('Do you really want to delete  the association: <b></b>?');
+		$('#deleteMsg b').text(name);
 		modal.find('#deleteid').val(id);
 		$('#deleteAssociationMsg').html('');
 	});
@@ -426,7 +427,8 @@ $(document).ready(function() {
 		var button = $(e.relatedTarget);
 		var id   = button.data('id');
 		var name = button.data('name');
-		$('#deleteAdminConfirmMsg').html('Do you really want to remove <b>' + name + '</b> from this association?');
+		$('#deleteAdminConfirmMsg').html('Do you really want to remove <b></b> from this association?');
+		$('#deleteAdminConfirmMsg b').text(name);
 		$('#delete_admin_id').val(id);
 		$('#deleteAdminMsg').html('');
 	});

@@ -24,7 +24,7 @@ $columns = array(
     array('db' => 'id', 'dt' => 4, 'formatter' => function ($d, $row) {
         $buttons  = '<div style="display:flex">';
         $buttons .= '<img class="table_button edit_news" src="img/edit.png" data-id="' . $d . '" title="Edit news">';
-        $buttons .= '<img class="table_button delete_news" src="img/trash.png" data-bs-toggle="modal" data-bs-target="#deleteNewsModal" data-id="' . $d . '" data-title="' . htmlspecialchars($row[1]) . '" title="Delete news">';
+        $buttons .= '<img class="table_button delete_news" src="img/trash.png" data-bs-toggle="modal" data-bs-target="#deleteNewsModal" data-id="' . $d . '" data-title="' . htmlspecialchars($row[1], ENT_QUOTES, 'UTF-8', false) . '" title="Delete news">';
         $buttons .= '</div>';
         return $buttons;
     }),
