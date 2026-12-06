@@ -14,7 +14,7 @@
                     <a class="nav-link dropdown-toggle" id="navbarAdminDropdown" role="button"
                        data-bs-toggle="dropdown" aria-expanded="false">Championships</a>
                     <ul class="dropdown-menu" aria-labelledby="navbarAdminDropdown">
-                        <li><a class="dropdown-item" href="world_championships.php">World Championships</a></li>
+                        <li><a class="dropdown-item" href="world_cup.php">World Cup</a></li>
                         <li><a class="dropdown-item" href="calendar.php">Calendar</a></li>
                     </ul>
                 </li>
